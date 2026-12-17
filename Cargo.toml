@@ -29,13 +29,13 @@ egui = { version = "0.38", default-features = false, features = [
 egui-termux-x11-previewer = { version = "0.1.0", optional = true }
 
 eframe = { version = "0.38", default-features = false, features = [
-  "android-native-activity",
+  "android-game-activity",
   "glow",
   "default_fonts",
 ], optional = true }
 
 winit = { version = "0.30", features = [
-  "android-native-activity",
+  "android-game-activity",
 ], optional = true }
 
 [profile.release]
@@ -44,32 +44,4 @@ lto = true            # Link-Time Optimization removes dead code across crates
 codegen-units = 1     # Better cross-crate optimization
 strip = "symbols"     # Strip debug symbols from the compiled .so library
 panic = "abort"       # Remove stack-unwinding bloat
-
-[package.metadata.android]
-package = "com.kitsay.todos"
-apk_name = "todos"
-build_targets = ["aarch64-linux-android"] # Only build 64-bit ARM (skips x86/32-bit bloat)
-
-[package.metadata.android.sdk]
-min_sdk_version = 24
-target_sdk_version = 34
-
-[package.metadata.android.application]
-label = "Todos"
-
-[package.metadata.android.signing.release]
-path = "release.keystore"
-keystore_password = "android"
-
-[[package.metadata.android.application.activity]]
-name = "android.app.NativeActivity"
-exported = true
-
-[[package.metadata.android.application.activity.meta_data]]
-name = "android.app.lib_name"
-value = "rustapp"
-
-[[package.metadata.android.application.activity.intent_filter]]
-actions = ["android.intent.action.MAIN"]
-categories = ["android.intent.category.LAUNCHER"]
 

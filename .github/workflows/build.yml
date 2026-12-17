@@ -27,25 +27,32 @@ jobs:
       - uses: actions/cache@v5
         with:
           path: |
-            ~/.cargo/bin/cargo-apk2
+            ~/.cargo/bin/cargo-ndk
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: ${{ runner.os }}-cargo-apk2-${{ hashFiles('**/Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-ndk-${{ hashFiles('**/Cargo.lock') }}
 
-      - name: Install cargo-apk2
-        run: command -v cargo-apk2 || cargo install cargo-apk2
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
 
-      - name: Build Slim Release APK
+      - name: Install cargo-ndk
+        run: command -v cargo-ndk || cargo install cargo-ndk
+
+      - name: Build Rust library
         run: |
-          keytool -genkeypair -v -keystore release.keystore -alias androidreleasekey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android,O=Android,C=US"
-          cargo apk2 build --lib --release --no-default-features --features apk
+          cargo ndk -t arm64-v8a -o android/app/src/main/jniLibs \
+            build --lib --release --no-default-features --features apk
 
+      - name: Build APK
+        run: |
+          keytool -genkeypair -keystore release.keystore -alias androidreleasekey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android,O=Android,C=US"
+          gradle -p android assembleRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v5
         with:
           name: todos-release-apk
-          path: target/release/apk/*.apk
+          path: android/app/build/outputs/apk/release/*.apk
           compression-level: 9
-

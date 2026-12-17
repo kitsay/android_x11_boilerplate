@@ -10,9 +10,9 @@ license = "MIT"
 [lib]
 crate-type = ["cdylib", "rlib"]
 
-# The Termux/X11 preview (src/main.rs). Only built with the `preview` feature.
 [[bin]]
 name = "rustapp"
+path = "src/main.rs"
 required-features = ["preview"]
 
 [features]

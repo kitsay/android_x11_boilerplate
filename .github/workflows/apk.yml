@@ -24,7 +24,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;26.3.11579264" "build-tools;34.0.0" "platforms;android-34"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264" >> $GITHUB_ENV
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v5
         with:
           path: |
             ~/.cargo/bin/cargo-apk2
@@ -37,10 +37,10 @@ jobs:
         run: command -v cargo-apk2 || cargo install cargo-apk2
 
       - name: Build Slim Release APK
-        run: cargo apk2 build --release --no-default-features --features apk
+        run: cargo apk2 build --lib --release --no-default-features --features apk
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: todos-release-apk
           path: target/release/apk/*.apk

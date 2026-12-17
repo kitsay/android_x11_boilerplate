@@ -62,3 +62,9 @@ target_sdk_version = 34
 
 [package.metadata.android.application]
 label = "Todos"
+
+
+[package.metadata.android.signing.release]
+path = "release.keystore"
+keystore_password = "android"
+

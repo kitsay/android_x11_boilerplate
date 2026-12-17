@@ -37,7 +37,10 @@ jobs:
         run: command -v cargo-apk2 || cargo install cargo-apk2
 
       - name: Build Slim Release APK
-        run: cargo apk2 build --lib --release --no-default-features --features apk
+        run: |
+          keytool -genkeypair -v -keystore release.keystore -alias androidreleasekey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android,O=Android,C=US"
+          cargo apk2 build --lib --release --no-default-features --features apk
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v5

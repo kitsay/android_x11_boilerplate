@@ -1,8 +1,4 @@
-mod x11_runner;
-use rustapp::ui;
-
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-  let mut state = ui::State::default();
-  x11_runner::run(2.5, |root| ui::draw(root, &mut state))
+    let mut state = rustapp::ui::State::default();
+    rustapp::x11::run(2.75, |ui| rustapp::ui::draw(ui, &mut state))
 }
-

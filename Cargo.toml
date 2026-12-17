@@ -17,7 +17,7 @@ required-features = ["preview"]
 
 [features]
 default = ["preview"]
-preview = ["dep:x11rb", "dep:egui_glow", "dep:khronos-egl"]
+preview = ["dep:egui-termux-x11-previewer"]
 apk = ["dep:eframe", "dep:winit"]
 
 [dependencies]
@@ -25,7 +25,8 @@ egui = { version = "0.38", default-features = false, features = [
   "default_fonts",
 ] }
 
-x11rb = { version = "0.14.0", optional = true }
+# Use `version = "0.1.0"` once published to crates.io, or `path = "../egui-termux-x11-previewer"` locally
+egui-termux-x11-previewer = { version = "0.1.0", optional = true }
 
 eframe = { version = "0.38", default-features = false, features = [
   "android-native-activity",
@@ -33,16 +34,9 @@ eframe = { version = "0.38", default-features = false, features = [
   "default_fonts",
 ], optional = true }
 
-egui_glow = { version = "0.38", default-features = false, optional = true }
-
-khronos-egl = { version = "6", features = ["dynamic"], optional = true }
-
 winit = { version = "0.30", features = [
   "android-native-activity",
 ], optional = true }
-
-# Keep your [profile.*] and [package.metadata.android*] sections below, unchanged.
-
 
 [profile.release]
 opt-level = "z"       # Optimize aggressively for binary size
@@ -62,7 +56,6 @@ target_sdk_version = 34
 
 [package.metadata.android.application]
 label = "Todos"
-
 
 [package.metadata.android.signing.release]
 path = "release.keystore"

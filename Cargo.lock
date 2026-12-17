@@ -422,6 +422,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "egui-termux-x11-previewer"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "970032d4ba2a935e0a089ac307daf8ff5df3ccca9c9c1c9a45fe35f059177a1f"
+dependencies = [
+ "egui",
+ "egui_glow",
+ "khronos-egl",
+ "x11rb 0.14.0",
+]
+
+[[package]]
 name = "egui-winit"
 version = "0.38.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1612,10 +1624,8 @@ version = "0.1.0"
 dependencies = [
  "eframe",
  "egui",
- "egui_glow",
- "khronos-egl",
+ "egui-termux-x11-previewer",
  "winit",
- "x11rb 0.14.0",
 ]
 
 [[package]]

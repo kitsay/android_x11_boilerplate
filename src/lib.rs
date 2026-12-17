@@ -1,7 +1,6 @@
 pub mod ui;
 
 #[cfg(feature = "preview")]
-pub mod x11;
 
 #[cfg(feature = "apk")]
 #[unsafe(no_mangle)]

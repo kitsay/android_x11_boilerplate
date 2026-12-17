@@ -43,3 +43,22 @@ winit = { version = "0.30", features = [
 
 # Keep your [profile.*] and [package.metadata.android*] sections below, unchanged.
 
+
+[profile.release]
+opt-level = "z"       # Optimize aggressively for binary size
+lto = true            # Link-Time Optimization removes dead code across crates
+codegen-units = 1     # Better cross-crate optimization
+strip = "symbols"     # Strip debug symbols from the compiled .so library
+panic = "abort"       # Remove stack-unwinding bloat
+
+[package.metadata.android]
+package = "com.kitsay.todos"
+apk_name = "todos"
+build_targets = ["aarch64-linux-android"] # Only build 64-bit ARM (skips x86/32-bit bloat)
+
+[package.metadata.android.sdk]
+min_sdk_version = 24
+target_sdk_version = 34
+
+[package.metadata.android.application]
+label = "Todos"

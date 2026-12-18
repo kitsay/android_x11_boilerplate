@@ -1,7 +1,6 @@
 pub mod ui;
 
 #[cfg(feature = "preview")]
-
 #[cfg(feature = "apk")]
 #[unsafe(no_mangle)]
 fn android_main(app: winit::platform::android::activity::AndroidApp) {
@@ -22,4 +21,3 @@ impl eframe::App for ui::State {
         ui::draw(ui, self);
     }
 }
-

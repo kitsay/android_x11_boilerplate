@@ -17,5 +17,4 @@ if ! pgrep -x "termux-x11" >/dev/null 2>&1; then
 fi
 
 # 3. Run the Rust app
-exec cargo run "$@"
-
+exec watchexec -r -e rs,toml -- cargo run "$@"

@@ -1,23 +1,16 @@
 pub mod ui;
 
 #[cfg(feature = "preview")]
-#[cfg(feature = "apk")]
-#[unsafe(no_mangle)]
-fn android_main(app: winit::platform::android::activity::AndroidApp) {
-  let options = eframe::NativeOptions {
-    android_app: Some(app),
-    ..Default::default()
-  };
-  let _ = eframe::run_native(
-    "Todos",
-    options,
-    Box::new(|_cc| Ok(Box::new(ui::State::default()))),
-  );
+pub fn run_preview() -> Result<(), Box<dyn std::error::Error>> {
+    // 2.5 is a comfortable DPI scale for phone screens in Termux:X11
+    slint_termux_x11_previewer::run(2.5, ui::create_ui)
 }
 
 #[cfg(feature = "apk")]
-impl eframe::App for ui::State {
-  fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-    ui::draw(ui, self);
-  }
+#[unsafe(no_mangle)]
+fn android_main(app: slint::android::AndroidApp) {
+    slint::android::init(app).unwrap();
+    let ui = ui::create_ui().unwrap();
+    ui.run().unwrap();
 }
+

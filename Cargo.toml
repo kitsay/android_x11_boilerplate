@@ -1,47 +1,15 @@
 [package]
 name = "rustapp"
 version = "0.1.0"
-edition = "2024"
-description = "The modern todo managing Android app."
-repository = "https://github.com/kitsay/todos"
-license-file = "./LICENSE"
+edition = "2021"
 license = "MIT"
-
-[lib]
-crate-type = ["cdylib", "rlib"]
-
-[[bin]]
-name = "rustapp"
-path = "src/main.rs"
-required-features = ["preview"]
 
 [features]
 default = ["preview"]
-preview = ["dep:egui-termux-x11-previewer"]
-apk = ["dep:eframe", "dep:winit"]
+preview = ["dep:slint-termux-x11-previewer"]
+apk = ["slint/backend-android-activity-06"]
 
 [dependencies]
-egui = { version = "0.38", default-features = false, features = [
-  "default_fonts",
-] }
-
-# Use `version = "0.1.0"` once published to crates.io, or `path = "../egui-termux-x11-previewer"` locally
-egui-termux-x11-previewer = { version = "0.1.0", optional = true }
-
-eframe = { version = "0.38", default-features = false, features = [
-  "android-game-activity",
-  "glow",
-  "default_fonts",
-], optional = true }
-
-winit = { version = "0.30", features = [
-  "android-game-activity",
-], optional = true }
-
-[profile.release]
-opt-level = "z"       # Optimize aggressively for binary size
-lto = true            # Link-Time Optimization removes dead code across crates
-codegen-units = 1     # Better cross-crate optimization
-strip = "symbols"     # Strip debug symbols from the compiled .so library
-panic = "abort"       # Remove stack-unwinding bloat
+slint = { version = "1.19.1", default-features = false, features = ["compat-1-2", "std", "renderer-software"] }
+slint-termux-x11-previewer = { path = "../slint-termux-x11-previewer", optional = true }
 
